@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberSafe Pro</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#111827,#1e293b);
+color:white;
+min-height:100vh;
+}
+
+#loginPage{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.login-box{
+width:100%;
+max-width:420px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(14px);
+padding:35px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,0.35);
+animation:fade 1s ease;
+}
+
+.login-box h1{
+text-align:center;
+color:#38bdf8;
+margin-bottom:10px;
+font-size:32px;
+}
+
+.login-box p{
+text-align:center;
+margin-bottom:25px;
+opacity:0.8;
+}
+
+input{
+width:100%;
+padding:14px;
+margin-top:12px;
+border:none;
+border-radius:12px;
+background:#0f172a;
+color:white;
+outline:none;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:15px;
+border:none;
+border-radius:12px;
+font-weight:bold;
+cursor:pointer;
+background:linear-gradient(135deg,#22c55e,#16a34a);
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+}
+
+#loginResult{
+margin-top:15px;
+text-align:center;
+font-weight:bold;
+}
+
+#site{
+display:none;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 30px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(12px);
+position:sticky;
+top:0;
+}
+
+nav h2{
+color:#38bdf8;
+}
+
+.hero{
+text-align:center;
+padding:90px 20px;
+background:linear-gradient(135deg,#2563eb,#06b6d4);
+}
+
+.hero h1{
+font-size:48px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:20px;
+max-width:850px;
+margin:auto;
+}
+
+.container{
+padding:40px 20px;
+display:grid;
+gap:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:20px;
+transition:0.3s;
+line-height:1.7;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.card h3{
+margin-bottom:15px;
+color:#38bdf8;
+}
+
+.quiz-btn{
+margin-top:10px;
+}
+
+#score{
+font-size:22px;
+font-weight:bold;
+margin-top:15px;
+color:#22c55e;
+}
+
+.correct{color:#22c55e;}
+.wrong{color:#ef4444;}
+
+@media(min-width:800px){
+.container{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(min-width:1100px){
+.container{
+grid-template-columns:repeat(3,1fr);
+}
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+</head>
+
+<body>
+
+<section id="loginPage">
+<div class="login-box">
+
+<h1>🔐 CyberSafe Pro</h1>
+<p>Accedi al portale educativo di sicurezza informatica</p>
+
+<input type="text" id="name" placeholder="Nome utente">
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Accedi</button>
+
+<p id="loginResult"></p>
+
+</div>
+</section>
+
+<section id="site">
+
+<nav>
+<h2>CyberSafe</h2>
+<span id="welcomeUser"></span>
+</nav>
+
+<div class="hero">
+<h1>Benvenuto nel Portale CyberSafe</h1>
+<p>
+La sicurezza informatica è fondamentale nel mondo digitale moderno. Ogni giorno milioni di persone utilizzano internet per lavorare, studiare, fare acquisti e comunicare. Proteggere i propri dati personali significa difendere privacy, denaro e identità digitale.
+</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>🧠 Cos'è la Sicurezza Informatica</h3>
+<p>
+La sicurezza informatica comprende tutte le tecniche e le tecnologie utilizzate per proteggere computer, smartphone, server, reti e dati digitali da attacchi informatici. Lo scopo principale è evitare accessi non autorizzati, furti di informazioni e danni ai sistemi.
+<br><br>
+Le aziende utilizzano firewall, antivirus e sistemi di autenticazione avanzata per proteggere le proprie informazioni. Anche gli utenti devono fare attenzione usando password sicure e comportamenti responsabili online.
+</p>
+</div>
+
+<div class="card">
+<h3>⚠️ Minacce Principali</h3>
+<p>
+Le minacce informatiche sono in continua crescita. Tra le più pericolose troviamo:
+<br><br>
+• Phishing: email false che cercano di rubare dati personali.
+<br>
+• Malware: software dannosi che infettano dispositivi.
+<br>
+• Ransomware: virus che bloccano file chiedendo un riscatto.
+<br>
+• Furto di password: hacker che tentano di entrare negli account.
+<br>
+• Truffe online: siti falsi creati per rubare soldi o informazioni.
+<br><br>
+Molti attacchi sfruttano la disattenzione degli utenti.
+</p>
+</div>
+
+<div class="card">
+<h3>🛡️ Come Difendersi</h3>
+<p>
+Per proteggersi online è importante seguire alcune regole fondamentali:
+<br><br>
+• Creare password lunghe e difficili.
+<br>
+• Attivare l'autenticazione a due fattori (2FA).
+<br>
+• Aggiornare sempre sistema operativo e applicazioni.
+<br>
+• Evitare link sospetti ricevuti tramite email o SMS.
+<br>
+• Utilizzare antivirus affidabili.
+<br>
+• Non condividere informazioni personali con sconosciuti.
+<br><br>
+La prevenzione è il metodo migliore per evitare problemi informatici.
+</p>
+</div>
+
+<div class="card">
+<h3>🌐 Sicurezza sui Social Network</h3>
+<p>
+I social network possono essere pericolosi se usati senza attenzione. Pubblicare troppe informazioni personali può aiutare cybercriminali a rubare identità o creare truffe mirate.
+<br><br>
+È importante controllare la privacy del profilo, evitare di accettare sconosciuti e non condividere password o dati sensibili nelle chat.
+</p>
+</div>
+
+<div class="card">
+<h3>📱 Sicurezza degli Smartphone</h3>
+<p>
+Gli smartphone contengono foto, messaggi, account bancari e dati personali. Per questo devono essere protetti con PIN, impronta digitale o riconoscimento facciale.
+<br><br>
+Scaricare applicazioni solo da store ufficiali riduce il rischio di malware e virus.
+</p>
+</div>
+
+<div class="card">
+<h3>🔑 Controllo Password</h3>
+<input type="text" id="checkPass" placeholder="Scrivi password">
+<button onclick="checkPassword()">Controlla Password</button>
+<p id="passResult"></p>
+</div>
+
+<div class="card">
+<h3>🎯 Quiz CyberSafe</h3>
+<p id="question">Domanda quiz...</p>
+<div id="answers"></div>
+<p id="quizResult"></p>
+<p id="score">Punteggio: 0</p>
+<button onclick="nextQuestion()">Prossima Domanda</button>
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+function login(){
+
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let password = document.getElementById("password").value;
+let result = document.getElementById("loginResult");
+
+if(name === "" || email === "" || password === ""){
+result.innerHTML = "❌ Compila tutti i campi";
+result.className = "wrong";
+return;
+}
+
+result.innerHTML = "✅ Accesso riuscito...";
+result.className = "correct";
+
+setTimeout(()=>{
+document.getElementById("loginPage").style.display="none";
+document.getElementById("site").style.display="block";
+document.getElementById("welcomeUser").innerHTML="👋 " + name;
+loadQuestion();
+},1000);
+}
+
+function checkPassword(){
+
+let pass = document.getElementById("checkPass").value;
+let out = document.getElementById("passResult");
+
+if(pass.length < 6){
+out.innerHTML = "❌ Password Debole";
+out.className = "wrong";
+}
+else if(pass.match(/[A-Z]/) && pass.match(/[0-9]/) && pass.length >= 8){
+out.innerHTML = "✅ Password Sicura";
+out.className = "correct";
+}
+else{
+out.innerHTML = "⚠️ Password Media";
+out.className = "wrong";
+}
+}
+
+const quizData = [
+{
+question:"Ricevi una email sospetta che chiede la tua password. Cosa fai?",
+answers:["Invio la password","Ignoro l'email","Clicco tutti i link"],
+correct:1
+},
+{
+question:"Qual è una password sicura?",
+answers:["123456","password","Cyber2026Secure!"],
+correct:2
+},
+{
+question:"Cos'è il phishing?",
+answers:["Un videogioco","Una truffa online","Un antivirus"],
+correct:1
+},
+{
+question:"Perché bisogna aggiornare il telefono?",
+answers:["Per sicurezza","Per rallentarlo","Non serve"],
+correct:0
+},
+{
+question:"Cosa fa un antivirus?",
+answers:["Protegge dai virus","Ruba dati","Blocca internet"],
+correct:0
+},
+{
+question:"È sicuro usare Wi‑Fi pubblico per banca online?",
+answers:["Sì sempre","No, è rischioso","Solo senza password"],
+correct:1
+},
+{
+question:"Cosa significa 2FA?",
+answers:["Doppia verifica sicurezza","Due computer","Un tipo di virus"],
+correct:0
+},
+{
+question:"Cosa bisogna fare con link sconosciuti?",
+answers:["Aprirli subito","Ignorarli o verificarli","Condividerli"],
+correct:1
+}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion(){
+
+let q = quizData[currentQuestion];
+
+document.getElementById("question").innerHTML = q.question;
+
+let answersHtml = "";
+
+q.answers.forEach((answer,index)=>{
+answersHtml += `<button class="quiz-btn" onclick="checkAnswer(${index})">${answer}</button>`;
+});
+
+document.getElementById("answers").innerHTML = answersHtml;
+}
+
+function checkAnswer(index){
+
+let q = quizData[currentQuestion];
+let result = document.getElementById("quizResult");
+
+if(index === q.correct){
+score++;
+result.innerHTML = "✅ Risposta Corretta";
+result.className = "correct";
+}else{
+result.innerHTML = "❌ Risposta Sbagliata";
+result.className = "wrong";
+}
+
+document.getElementById("score").innerHTML = "Punteggio: " + score;
+}
+
+function nextQuestion(){
+
+currentQuestion++;
+
+if(currentQuestion >= quizData.length){
+document.getElementById("question").innerHTML = "🎉 Quiz completato!";
+document.getElementById("answers").innerHTML = "";
+document.getElementById("quizResult").innerHTML = "Hai ottenuto " + score + " punti su " + quizData.length;
+return;
+}
+
+loadQuestion();
+document.getElementById("quizResult").innerHTML = "";
+}
+
+</script>
+
+</body>
+</html>
